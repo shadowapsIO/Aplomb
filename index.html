@@ -42,7 +42,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .seg button.on{color:var(--t)}
 .sc{position:relative;width:min(78vw,33dvh,330px);aspect-ratio:1}
 .cp{position:relative;width:min(80vw,38dvh,360px);aspect-ratio:1;perspective:1100px}
-.scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transform:scale(.75);pointer-events:none;transition:opacity .25s,transform .7s var(--e),visibility 0s .7s}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:scale(.75);pointer-events:none;transition:opacity .25s,transform .7s var(--e),visibility 0s .7s}
 .sc[data-m="plat"] .s-plat,.sc[data-m="mur"] .s-mur,.sc[data-m="vide"] .s-vide{opacity:1;visibility:visible;transform:none;transition:opacity .35s .1s,transform .8s var(--e) .05s,visibility 0s}
 .lens{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background-image:repeating-radial-gradient(circle closest-side,transparent 0 24%,var(--ring) 24% 24.8%),linear-gradient(var(--ring),var(--ring)),linear-gradient(var(--ring),var(--ring)),linear-gradient(145deg,var(--g1),var(--g2));background-size:100% 100%,1px 100%,100% 1px,100% 100%;background-position:0 0,center,center,0 0;background-repeat:no-repeat}
 .tg{position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;border:2px solid var(--t2);transition:border-color .3s,box-shadow .5s}
@@ -51,20 +51,28 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 @keyframes rp{to{transform:scale(2.6);opacity:0}}
 .bub,.tb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff 0,rgba(255,255,255,.7) 13%,color-mix(in srgb,var(--bc) 45%,transparent) 48%,color-mix(in srgb,var(--bc) 85%,transparent) 100%);box-shadow:inset 0 -7px 14px rgba(255,255,255,.4),0 10px 26px color-mix(in srgb,var(--bc) 55%,transparent);will-change:transform}
 .bub{left:39%;top:39%;width:22%;height:22%}
-.tube{position:relative;width:min(88vw,400px);height:80px;border-radius:40px}
+.tube{position:relative;flex:none;width:min(88vw,400px);height:80px;border-radius:40px}
+.tube::before,.tube::after{content:"";position:absolute;left:9%;right:9%;height:7px;opacity:.5;pointer-events:none;background:linear-gradient(90deg,var(--t) 1px,transparent 0) 0 0/5% 100% repeat-x,linear-gradient(90deg,var(--t) 1px,transparent 0) 100% 0/1px 100% no-repeat}
+.tube::before{top:5px}.tube::after{bottom:5px}
 .zone{position:absolute;left:41%;right:41%;top:12px;bottom:12px;border-left:2px solid var(--t2);border-right:2px solid var(--t2);transition:border-color .3s}
 .ok .zone{border-color:var(--ok)}
 .tb{left:41%;top:12px;width:18%;height:calc(100% - 24px);border-radius:30px}
 .hzl{background:#000}
-.hz{position:absolute;inset:-100%;background:linear-gradient(transparent calc(50% - 1.5px),#fff calc(50% - 1.5px) calc(50% + 1.5px),transparent 0),linear-gradient(#3aa0ff 0 50%,#8b5a2b 50%);will-change:transform}
+.hz{position:absolute;left:-100%;top:-100%;width:300%;height:300%;will-change:transform}
+.rs,.rp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rp{will-change:transform}
+.rp::before{content:"";position:absolute;left:calc(50% - 7px);top:3.6%;width:14px;height:11px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
 .hzl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%)}
-.ret{position:absolute;left:50%;top:50%;width:46%;height:2px;margin-left:-23%;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6)}
-.ret::before{content:"";position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #fff}
+.ret{position:absolute;left:24%;right:24%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,#ffd60a 0 36%,transparent 36% 64%,#ffd60a 64%);filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.ret::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:3px solid #ffd60a}
 .ro{display:flex;flex-direction:column;align-items:center;gap:8px}
 .val{position:relative;font-size:clamp(56px,16vw,84px);font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;transition:color .3s}
 .ok .val{color:var(--ok)}
 .val sup{position:absolute;left:100%;top:.06em;font-size:.4em;font-weight:300;line-height:1;margin-left:3px;color:var(--t2)}
-.lab{font-size:15px;color:var(--t2)}
+.lab{font-size:15px;color:var(--t2);min-height:18px;text-align:center}
+.chip{padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--t2);transition:color .3s}
+.chip.bad{color:#ff9f0a}
+.acts button:not(#rst){min-width:94px}
 .chips,.acts{display:flex;gap:10px}
 .chips span,.acts button{padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transition:transform .5s var(--e),color .3s}
 .acts button:active{transform:scale(.86)}
@@ -113,7 +121,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <div class="sc" id="sc" data-m="plat">
 <div class="scene s-plat"><div class="lens glass"><div class="tg"></div><div class="bub" id="bub"></div></div></div>
 <div class="scene s-mur"><div class="tube glass"><div class="zone"></div><div class="tb" id="tb"></div></div></div>
-<div class="scene s-vide"><div class="lens glass hzl"><div class="hz" id="hz"></div><div class="ret"></div></div></div>
+<div class="scene s-vide"><div class="lens glass hzl"><svg class="hz" id="hz" viewBox="0 0 300 300" preserveAspectRatio="none"></svg><div class="ret"></div><svg class="rs" id="rs" viewBox="0 0 100 100"></svg><div class="rp" id="rp"></div></div></div>
 </div>
 <div class="ro"><div class="val"><span id="val">0,0</span><sup>°</sup></div><div class="lab" id="lab"></div>
 <div class="chips"><span class="glass" id="c1"></span><span class="glass" id="c2"></span></div>
@@ -123,7 +131,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <div class="cp"><div class="tilt" id="tilt"><div class="base"></div><div class="bezel"></div>
 <div class="rot" id="rot"><svg viewBox="0 0 400 400" id="card"></svg><div class="needle"></div></div>
 <div class="hub"></div><div class="lub"></div><div class="dome"><div class="gloss" id="gloss"></div></div></div></div>
-<div class="ro"><div class="val"><span id="hd">0</span><sup>°</sup></div><div class="lab" id="dir">Nord</div></div>
+<div class="ro"><div class="val"><span id="hd">0</span><sup>°</sup></div><div class="lab" id="dir">Nord</div><span class="glass chip" id="acc">Nord magnétique</span></div>
 </section>
 </main>
 <nav class="tabs glass"><i></i>
@@ -141,13 +149,17 @@ const S={mode:"auto",tab:0,B:0,G:0,A:0,ih:null,abs:0,got:0,go:0,fz:0,snd:1,lite:
 try{Object.assign(S.off,JSON.parse(localStorage.getItem("aplomb")||"{}"));if(localStorage.getItem("aplomb-snd")==="0"){S.snd=0;$("#snd").classList.remove("on")}}catch(e){}
 const sv=()=>{try{localStorage.setItem("aplomb",JSON.stringify(S.off))}catch(e){}};
 const app=$("#app"),sc=$("#sc"),sp={bx:new Sp(120,13),by:new Sp(120,13),tx:new Sp(120,13),hr:new Sp(100,12),hp:new Sp(100,12),h:new Sp(60,13.5),rx:new Sp(55,13),ry:new Sp(55,13)};
-const fl={x:new F(5,50),y:new F(5,50),z:new F(5,50),e:new F(4,40),n:new F(4,40)};
+const fl={x:new F(2.2,70),y:new F(2.2,70),z:new F(2.2,70),e:new F(1.6,70),n:new F(1.6,70)};
 // carte boussole
 (()=>{let s='<circle cx="200" cy="200" r="196" fill="var(--cf)"/>';
 for(let i=0;i<72;i++){const a=i*5,L=a%30?7:16;s+=`<line x1="200" y1="10" x2="200" y2="${10+L}" stroke="var(--t)" stroke-opacity="${a%30?.45:.9}" stroke-width="${a%90?1.5:2.5}" transform="rotate(${a} 200 200)"/>`}
 [["N",0],["E",90],["S",180],["O",270]].forEach(([l,a])=>s+=`<text x="200" y="68" text-anchor="middle" font-size="40" font-weight="700" fill="${l=="N"?"var(--red)":"var(--t)"}" transform="rotate(${a} 200 200)">${l}</text>`);
 for(let a=30;a<360;a+=30)if(a%90)s+=`<text x="200" y="58" text-anchor="middle" font-size="17" fill="var(--t)" fill-opacity=".6" transform="rotate(${a} 200 200)">${a}</text>`;
 $("#card").innerHTML=s})();
+// horizon artificiel : échelle de tangage + graduation de roulis
+(()=>{let s='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fe0"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#4a2f16"/></linearGradient></defs><rect width="300" height="150" fill="url(#sk)"/><rect y="150" width="300" height="150" fill="url(#gd)"/><line x1="0" x2="300" y1="150" y2="150" stroke="#fff" stroke-width=".9"/>';
+for(let p=5;p<=60;p+=5)for(const g of[1,-1]){const y=150-g*p*1.11,w=p%10?5:10;s+=`<line x1="${150-w}" x2="${150+w}" y1="${y}" y2="${y}" stroke="#fff" stroke-width=".6" stroke-opacity=".9"/>`;if(!(p%10))s+=`<text x="${150-w-2}" y="${y+1.3}" text-anchor="end" font-size="3.6" fill="#fff">${p}</text><text x="${150+w+2}" y="${y+1.3}" font-size="3.6" fill="#fff">${p}</text>`}
+$("#hz").innerHTML=s;let r="";[0,10,20,30,45,60].forEach(a=>[a,-a].forEach((b,i)=>{if(i&&!a)return;r+=`<line x1="50" x2="50" y1="2.4" y2="${a?4.6:6}" stroke="#fff" stroke-width="${a?.5:.9}" transform="rotate(${b} 50 50)"/>`}));$("#rs").innerHTML=r})();
 // haptique + sons (synthétisés, aucun fichier)
 let ac;const Hp={init(){const l=document.createElement("label");l.style.cssText="position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none";l.innerHTML='<input type="checkbox" switch>';document.body.append(l);this.l=l},
 t(p){if(!S.snd)return;try{if(navigator.vibrate)navigator.vibrate(p);else this.l.click()}catch(e){}}};
@@ -158,6 +170,7 @@ addEventListener("pointerdown",()=>{if(ac&&ac.state=="suspended")ac.resume()},tr
 // capteurs
 const ang=()=>(((screen.orientation&&screen.orientation.angle)||window.orientation||0)+360)%360;
 function onO(e){if(e.beta==null)return;if(!S.got){S.got=1;$("#start").classList.add("off")}S.B=e.beta;S.G=e.gamma;
+if(e.webkitCompassAccuracy!=null)S.acc=e.webkitCompassAccuracy;
 if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0)S.ih=e.webkitCompassHeading;
 else if(e.alpha!=null){const a=e.type=="deviceorientationabsolute";if(a)S.abs=1;if(a||!S.abs)S.A=e.alpha}}
 function fail(m){$("#sp").textContent=m;$("#go").textContent="Réessayer";$("#start").classList.remove("off")}
@@ -168,15 +181,21 @@ addEventListener("deviceorientationabsolute",onO,true);addEventListener("deviceo
 S.go=1;FX.tick();$("#start").classList.add("off");
 setTimeout(()=>{if(!S.got)fail("Aucun capteur détecté. Ouvre ce lien directement dans Chrome ou Safari sur ton téléphone.")},2200)};
 // interface
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(+b.dataset.t==S.tab)return;S.tab=+b.dataset.t;app.dataset.tab=S.tab;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));app.classList.remove("ok");was=0;FX.tick()});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(+b.dataset.t==S.tab)return;S.tab=+b.dataset.t;app.dataset.tab=S.tab;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));app.classList.remove("ok");was=0;north=0;FX.tick()});
 document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{S.mode=b.dataset.m;$("#seg i").style.transform=`translateX(${i*100}%)`;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));FX.tick()});
-$("#cal").onclick=()=>{if(cur=="plat"){S.off.fx=S.raw.x;S.off.fy=S.raw.y}else if(cur=="mur")S.off.w=S.raw.t;sv();FX.cal();const c=$("#cal");c.textContent="Calibré ✓";setTimeout(()=>c.textContent="Calibrer",1300)};
+$("#cal").onclick=()=>{if(cur=="plat"){S.off.fx=S.raw.x;S.off.fy=S.raw.y}else if(cur=="mur")S.off.w=S.raw.t;sv();FX.cal();const c=$("#cal");sw(c,"Calibré ✓");setTimeout(()=>sw(c,"Calibrer"),1300)};
 $("#rst").onclick=()=>{S.off={fx:0,fy:0,w:0};sv();FX.rst()};
-$("#fz").onclick=()=>{S.fz=!S.fz;$("#fz").classList.toggle("on",S.fz);$("#fz").textContent=S.fz?"Figé ✓":"Figer";FX.fz()};
+$("#fz").onclick=()=>{S.fz=!S.fz;$("#fz").classList.toggle("on",S.fz);sw($("#fz"),S.fz?"Figé ✓":"Figer");FX.fz()};
 $("#snd").onclick=()=>{S.snd=S.snd?0:1;$("#snd").classList.toggle("on",!!S.snd);try{localStorage.setItem("aplomb-snd",S.snd)}catch(e){}if(S.snd)FX.tick()};
 // boucle
 let cur="",last=performance.now(),was=0,tv={},U={x:0,y:0,z:1},fr=0,pf=0,lastD=-1,lastDt=0,north=0,mbq=0;
-const E={},set=(id,v)=>{if(tv[id]!==v){tv[id]=v;(E[id]||(E[id]=document.getElementById(id))).textContent=v}},bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
+const OUT=[{opacity:1,filter:"blur(0px)",transform:"translateY(0)"},{opacity:0,filter:"blur(5px)",transform:"translateY(-7px)"}],IN=[{opacity:0,filter:"blur(5px)",transform:"translateY(8px)"},{opacity:1,filter:"blur(0px)",transform:"translateY(0)"}];
+function sw(el,t){if(el._t===undefined){el._t=el.textContent;el._i=!!el._t.trim()}if(el._t===t)return;el._t=t;
+if(!el._i||!el.animate||S.lite){el.textContent=t;el._i=1;return}
+if(el._o)return;el._o=1;if(el._a)el._a.cancel();
+const a=el._a=el.animate(OUT,{duration:130,easing:"ease-in",fill:"forwards"});
+a.onfinish=()=>{el._o=0;a.cancel();el.textContent=el._t;el._a=el.animate(IN,{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)"})}}
+const E={},set=(id,v,an)=>{if(tv[id]!==v){tv[id]=v;const el=E[id]||(E[id]=document.getElementById(id));an?sw(el,v):el.textContent=v}},rpS=$("#rp").style,bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
 const LAB={plat:"À plat · inclinaison",mur:"Contre le mur · écart",vide:"Dans le vide · élévation"};
 function headVec(){const r=ang()*D;
 if(S.ih!=null){const h=S.ih*D+r;return[Math.sin(h),Math.cos(h)]}
@@ -191,8 +210,8 @@ const a=ang();if(a==90)[x,y]=[-y,x];else if(a==180)[x,y]=[-x,-y];else if(a==270)
 U.x=fl.x.u(x,dt);U.y=fl.y.u(y,dt);U.z=fl.z.u(z,dt)}
 const ux=U.x,uy=U.y,uz=U.z;
 if(!S.tab){
-const m=S.mode=="auto"?(Math.abs(uz)>.72?"plat":"mur"):S.mode;if(m!=cur){cur=m;sc.dataset.m=m;set("lab",LAB[m])}
-const o=S.off,th=Math.atan2(ux,uy)/D;S.raw={x:ux,y:uy,t:th};let v,a,c1,c2;
+const m=S.mode=="auto"?(Math.abs(uz)>(cur=="plat"?.62:.78)?"plat":"mur"):S.mode;if(m!=cur){cur=m;sc.dataset.m=m;set("lab",LAB[m],1)}
+const o=S.off,th=Math.hypot(ux,uy)>.15?(S.th=Math.atan2(ux,uy)/D):(S.th||0);S.raw={x:ux,y:uy,t:th};let v,a,c1,c2;
 if(m=="plat"){const x=ux-o.fx,y=uy-o.fy;v=Math.asin(Math.min(1,Math.hypot(x,y)))/D;let px=clamp(x*4),py=-clamp(y*4);const l=Math.hypot(px,py);if(l>1){px/=l;py/=l}
 const X=sp.bx.u(px*177,dt),Y=sp.by.u(py*177,dt),vx=sp.bx.v,vy=sp.by.v,s=Math.hypot(vx,vy),st=S.lite?0:Math.min(s/500,.4),an=Math.atan2(vy,vx)/D,bl=S.lite?0:Math.round(Math.min(s/1400,1.4)*4)/4;
 const bs=bubS;bs.transform=`translate3d(${X.toFixed(2)}%,${Y.toFixed(2)}%,0) rotate(${an.toFixed(0)}deg) scale(${(1+st).toFixed(3)},${(1-st*.45).toFixed(3)}) rotate(${(-an).toFixed(0)}deg)`;bs.filter=bl?`blur(${bl}px)`:"none";a=v;
@@ -200,8 +219,8 @@ c1="X "+f(Math.asin(clamp(x))/D)+"°";c2="Y "+f(Math.asin(clamp(y))/D)+"°"}
 else if(m=="mur"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);const X=sp.tx.u(clamp(d/8)*228,dt),st=S.lite?0:Math.min(Math.abs(sp.tx.v)/500,.4);
 tbS.transform=`translate3d(${X.toFixed(2)}%,0,0) scale(${(1+st).toFixed(3)},${(1-st*.45).toFixed(3)})`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else{const el=Math.asin(clamp(-uz))/D;v=el;a=Math.abs(el);
-hzS.transform=`rotate(${sp.hr.u(th,dt,1).toFixed(2)}deg) translate3d(0,${sp.hp.u(el*.37,dt).toFixed(2)}%,0)`;c1="Roulis "+f(th)+"°";c2="Pente "+f(Math.tan(el*D)*100)+" %"}
-set("val",(m=="plat"?f(a):(v<0?"−":m=="vide"&&v>0?"+":"")+f(Math.abs(v))));set("c1",c1);set("c2",c2);
+const hr=sp.hr.u(th,dt,1).toFixed(2);hzS.transform=`rotate(${hr}deg) translate3d(0,${sp.hp.u(el*.37,dt).toFixed(2)}%,0)`;rpS.transform=`rotate(${hr}deg)`;c1="Roulis "+f(th)+"°";c2="Pente "+f(Math.tan(el*D)*100)+" %"}
+if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w));set("val",(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx);set("c1",c1);set("c2",c2);
 const ok=was?a<.9:a<.5;if(ok!=was){was=ok;app.classList.toggle("ok",ok);if(ok)FX.ok()}
 }else{
 const[hE,hN]=headVec(),H=Math.atan2(fl.e.u(hE,dt),fl.n.u(hN,dt))/D;if(!S.hi){S.hi=1;sp.h.x=H}
@@ -213,7 +232,9 @@ tiltS.transform=`rotateX(${RX.toFixed(2)}deg) rotateY(${RY.toFixed(2)}deg)`;
 glossS.transform=`translate3d(${(-RY*2.2).toFixed(1)}px,${(-RX*2.2).toFixed(1)}px,0)`;
 const q=Math.floor(hh/45);if(lastD>=0&&q!=lastD&&n-lastDt>90){lastDt=n;FX.det()}lastD=q;
 const dn=Math.min(hh,360-hh),nk=north?dn<4:dn<2;if(nk!=north){north=nk;app.classList.toggle("ok",nk);if(nk)FX.ok()}
-set("hd",String(Math.round(hh)%360));set("dir",["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ouest","Ouest","Nord-Ouest"][Math.round(hh/45)%8])}}
+if(S.sh==null||Math.abs(((hh-S.sh+540)%360)-180)>.7)S.sh=(Math.round(hh)+360)%360;
+set("hd",String(S.sh%360));set("dir",["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ouest","Ouest","Nord-Ouest"][Math.round(S.sh/45)%8],1);
+set("acc",S.acc>25?"Calibre : fais un 8 en l’air":S.acc>=0?"Précision ±"+Math.round(S.acc)+"°":"Nord magnétique",1);E.acc.classList.toggle("bad",S.acc>25)}}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
