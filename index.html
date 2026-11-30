@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#070b16">
 <title>Aplomb – Niveau et boussole</title>
 <style>
-:root{--bg1:#e6ecfb;--bg2:#fbe9f4;--t:#0b1220;--t2:rgba(11,18,32,.55);--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.26);--gb:rgba(255,255,255,.8);--sh:rgba(40,60,120,.22);--ring:rgba(11,18,32,.14);--cf:rgba(255,255,255,.6);--ac:#0a84ff;--ok:#30d158;--red:#ff453a;--e:cubic-bezier(.34,1.56,.64,1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#060a15;--bg2:#1b1033;--t:#f5f7ff;--t2:rgba(245,247,255,.55);--g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.24);--sh:rgba(0,0,0,.55);--ring:rgba(255,255,255,.15);--cf:rgba(10,16,34,.7)}}
-:root[data-theme="dark"]{--bg1:#060a15;--bg2:#1b1033;--t:#f5f7ff;--t2:rgba(245,247,255,.55);--g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.24);--sh:rgba(0,0,0,.55);--ring:rgba(255,255,255,.15);--cf:rgba(10,16,34,.7)}
+:root{--bg1:#e6ecfb;--bg2:#fbe9f4;--t:#0b1220;--t2:rgba(11,18,32,.55);--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.26);--gb:rgba(255,255,255,.8);--sh:rgba(40,60,120,.22);--ring:rgba(11,18,32,.14);--cf:rgba(255,255,255,.6);--f1:#f6f8ff;--f2:#c9d3ec;--ac:#0a84ff;--ok:#30d158;--red:#ff453a;--e:cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#060a15;--bg2:#1b1033;--t:#f5f7ff;--t2:rgba(245,247,255,.55);--g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.24);--sh:rgba(0,0,0,.55);--ring:rgba(255,255,255,.15);--cf:rgba(10,16,34,.7);--f1:#2b3247;--f2:#0b0f1a}}
+:root[data-theme="dark"]{--bg1:#060a15;--bg2:#1b1033;--t:#f5f7ff;--t2:rgba(245,247,255,.55);--g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.24);--sh:rgba(0,0,0,.55);--ring:rgba(255,255,255,.15);--cf:rgba(10,16,34,.7);--f1:#2b3247;--f2:#0b0f1a}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg1)}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html{height:100%;overflow:hidden;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;scrollbar-width:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg1);color:var(--t);font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
 .bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.55;animation:fl 18s ease-in-out infinite alternate;will-change:transform}
@@ -24,8 +24,9 @@ body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:va
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 ::selection{background:transparent}
+::-webkit-scrollbar{display:none;width:0;height:0}
 svg,div{-webkit-user-drag:none}
-#app{height:100%;display:flex;flex-direction:column;--bc:var(--ac)}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative;--bc:var(--ac)}
 #app.ok{--bc:var(--ok)}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0;min-height:52px}
 header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
@@ -64,7 +65,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .rp::before{content:"";position:absolute;left:calc(50% - 7px);top:3.6%;width:14px;height:11px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
 .hzl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%)}
 .ret{position:absolute;left:24%;right:24%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,#ffd60a 0 36%,transparent 36% 64%,#ffd60a 64%);filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-.ret::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:3px solid #ffd60a}
+.ret::before{content:"";box-sizing:border-box;position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:3px solid #ffd60a}
 .ro{display:flex;flex-direction:column;align-items:center;gap:8px}
 .val{position:relative;font-size:clamp(56px,16vw,84px);font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;transition:color .3s}
 .ok .val{color:var(--ok)}
@@ -79,19 +80,19 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .acts button.on{color:var(--ac)}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .tilt>div{position:absolute;border-radius:50%}
-.base{inset:0;transform:translateZ(-14px);background:#0a0f1e;box-shadow:0 34px 50px var(--sh)}
-.bezel{inset:0;background:conic-gradient(from 20deg,#d9dde8,#8b93a7,#f3f5fa,#7b8398,#e4e7f0,#8b93a7,#d9dde8);box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 3px 8px rgba(255,255,255,.7)}
-.rot{inset:5%;transform-style:preserve-3d;will-change:transform}
+.shd{inset:-8%;transform:translate3d(0,5%,-40px);background:radial-gradient(closest-side,rgba(0,0,0,.42) 58%,transparent)}
+.face{inset:0;background:radial-gradient(circle at 50% 30%,var(--f1),var(--f2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 14px 36px rgba(255,255,255,.07)}
+.ring{inset:0;transform:translateZ(8px);background:conic-gradient(from 20deg,#eef0f6,#9aa2b6,#fafbfe,#8a93a9,#eceff6,#9aa2b6,#eef0f6);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.rot{inset:3%;transform-style:preserve-3d;will-change:transform}
 .rot.mb>*{filter:blur(var(--mb,0px))}
-.rot svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(4px)}
-.needle{position:absolute;left:46%;top:22%;width:8%;height:56%;transform:translateZ(10px);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.rot.mb .needle{filter:blur(var(--mb,0px)) drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.needle::before{content:"";position:absolute;inset:0;background:linear-gradient(#ff7468,#e0281d 50%,#fafbfd 50%,#c3c8d4);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.hub{left:46.5%;top:46.5%;width:7%;height:7%;transform:translateZ(18px);background:radial-gradient(circle at 30% 25%,#fff,#9aa3b8 70%);box-shadow:0 3px 8px rgba(0,0,0,.5)}
-.lub{left:calc(50% - 9px);top:-2%;width:18px;height:20px;border-radius:0!important;transform:translateZ(16px);background:var(--ac);clip-path:polygon(0 0,100% 0,50% 100%);transition:background .3s}
+.rot svg{position:absolute;inset:0;width:100%;height:100%}
+.card{transform:translateZ(4px)}
+.ndl{transform:translateZ(14px)}
+
+.lub{left:calc(50% - 8px);top:-1.5%;width:16px;height:18px;border-radius:0!important;transform:translateZ(20px);background:var(--ac);clip-path:polygon(0 0,100% 0,50% 100%);transition:background .3s}
 .ok .lub{background:var(--ok)}
-.dome{inset:5%;transform:translateZ(24px);overflow:hidden;border:1px solid rgba(255,255,255,.3);background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 45%,rgba(255,255,255,.05));pointer-events:none}
-.gloss{position:absolute;left:8%;top:4%;width:60%;height:38%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.5),transparent 70%);will-change:transform}
+.glare{inset:3%;transform:translateZ(32px);overflow:hidden;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.15),transparent 42%)}
+.gloss{position:absolute;left:8%;top:4%;width:52%;height:30%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.3),transparent 70%);will-change:transform}
 .tabs{display:flex;position:relative;margin:8px auto 12px;width:min(88vw,340px);border-radius:99px;padding:5px;flex:none}
 .tabs i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:linear-gradient(var(--g1),var(--g2));border:1px solid var(--gb);box-shadow:0 4px 16px var(--sh);transition:transform .7s var(--e)}
 [data-tab="1"] .tabs i{transform:translateX(100%)}
@@ -128,9 +129,9 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <div class="acts"><button class="glass" id="cal">Calibrer</button><button class="glass" id="fz">Figer</button><button class="glass" id="rst" aria-label="Réinitialiser">↺</button></div></div>
 </section>
 <section class="view v1">
-<div class="cp"><div class="tilt" id="tilt"><div class="base"></div><div class="bezel"></div>
-<div class="rot" id="rot"><svg viewBox="0 0 400 400" id="card"></svg><div class="needle"></div></div>
-<div class="hub"></div><div class="lub"></div><div class="dome"><div class="gloss" id="gloss"></div></div></div></div>
+<div class="cp"><div class="tilt" id="tilt"><div class="shd"></div><div class="face"></div>
+<div class="rot" id="rot"><svg class="card" viewBox="0 0 400 400" id="card"></svg><svg class="ndl" viewBox="0 0 400 400" id="ndl"></svg></div>
+<div class="ring"></div><div class="lub"></div><div class="glare"><div class="gloss" id="gloss"></div></div></div></div>
 <div class="ro"><div class="val"><span id="hd">0</span><sup>°</sup></div><div class="lab" id="dir">Nord</div><span class="glass chip" id="acc">Nord magnétique</span></div>
 </section>
 </main>
@@ -140,7 +141,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 </div>
 <div id="start"><div class="glass"><h1>Aplomb</h1><p id="sp">Niveau à bulle et boussole. Pose ton téléphone à plat, contre un mur ou tiens-le en l’air.</p><button class="btn" id="go">Démarrer</button></div></div>
 <script>
-const $=s=>document.querySelector(s),clamp=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v)),D=Math.PI/180,f=(v,n=1)=>v.toFixed(n).replace(".",",");
+const $=s=>document.querySelector(s),clamp=(v,a=-1,b=1)=>Math.max(a,Math.min(b,v)),D=Math.PI/180,f=(v,n=1)=>{let s=v.toFixed(n);if(+s===0)s=s.replace("-","");return s.replace(".",",")};
 class Sp{constructor(k,c){this.k=k;this.c=c;this.x=0;this.v=0}
 u(t,dt,w){if(w)t+=360*Math.round((this.x-t)/360);let n=Math.ceil(dt/.008),h=dt/n;while(n--){this.v+=(this.k*(t-this.x)-this.c*this.v)*h;this.x+=this.v*h}return this.x}}
 class F{constructor(m,b){this.m=m;this.b=b;this.x=null}
@@ -156,6 +157,13 @@ for(let i=0;i<72;i++){const a=i*5,L=a%30?7:16;s+=`<line x1="200" y1="10" x2="200
 [["N",0],["E",90],["S",180],["O",270]].forEach(([l,a])=>s+=`<text x="200" y="68" text-anchor="middle" font-size="40" font-weight="700" fill="${l=="N"?"var(--red)":"var(--t)"}" transform="rotate(${a} 200 200)">${l}</text>`);
 for(let a=30;a<360;a+=30)if(a%90)s+=`<text x="200" y="58" text-anchor="middle" font-size="17" fill="var(--t)" fill-opacity=".6" transform="rotate(${a} 200 200)">${a}</text>`;
 $("#card").innerHTML=s})();
+// cadran 3D épuré : graduations fines, points cardinaux, aiguille à facettes
+(()=>{let s='<circle cx="200" cy="200" r="170" fill="none" stroke="var(--t)" stroke-opacity=".08"/><circle cx="200" cy="200" r="104" fill="none" stroke="var(--t)" stroke-opacity=".06"/>';
+for(let i=0;i<72;i++){const a=i*5,M=!(a%30);if(!(a%90))continue;s+=`<line x1="200" x2="200" y1="14" y2="${M?30:22}" stroke="var(--t)" stroke-opacity="${M?.85:.4}" stroke-width="${M?2.2:1.2}" stroke-linecap="round" transform="rotate(${a} 200 200)"/>`}
+[["N",0],["E",90],["S",180],["O",270]].forEach(([l,a])=>s+=`<text x="200" y="76" text-anchor="middle" font-size="${l=="N"?40:32}" font-weight="${l=="N"?700:600}" fill="${l=="N"?"var(--red)":"var(--t)"}" transform="rotate(${a} 200 200)">${l}</text>`);
+[["NE",45],["SE",135],["SO",225],["NO",315]].forEach(([l,a])=>s+=`<text x="200" y="62" text-anchor="middle" font-size="14" font-weight="600" fill="var(--t)" fill-opacity=".5" transform="rotate(${a} 200 200)">${l}</text>`);
+$("#card").innerHTML=s;
+$("#ndl").innerHTML='<defs><radialGradient id="pv" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8e97ad"/></radialGradient></defs><polygon points="200,84 212,200 200,316 188,200" transform="translate(5,7)" fill="rgba(0,0,0,.28)"/><polygon points="200,84 188,200 200,200" fill="#cf2218"/><polygon points="200,84 212,200 200,200" fill="#ff5a4d"/><polygon points="200,316 188,200 200,200" fill="#aab1c0"/><polygon points="200,316 212,200 200,200" fill="#f4f6fa"/><circle cx="200" cy="200" r="11" fill="url(#pv)" stroke="rgba(0,0,0,.3)"/><circle cx="200" cy="200" r="3.5" fill="#4a5168"/>'})();
 // horizon artificiel : échelle de tangage + graduation de roulis
 (()=>{let s='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fe0"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#4a2f16"/></linearGradient></defs><rect width="300" height="150" fill="url(#sk)"/><rect y="150" width="300" height="150" fill="url(#gd)"/><line x1="0" x2="300" y1="150" y2="150" stroke="#fff" stroke-width=".9"/>';
 for(let p=5;p<=60;p+=5)for(const g of[1,-1]){const y=150-g*p*1.11,w=p%10?5:10;s+=`<line x1="${150-w}" x2="${150+w}" y1="${y}" y2="${y}" stroke="#fff" stroke-width=".6" stroke-opacity=".9"/>`;if(!(p%10))s+=`<text x="${150-w-2}" y="${y+1.3}" text-anchor="end" font-size="3.6" fill="#fff">${p}</text><text x="${150+w+2}" y="${y+1.3}" font-size="3.6" fill="#fff">${p}</text>`}
@@ -240,3 +248,4 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
+  
