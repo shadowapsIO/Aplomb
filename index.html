@@ -123,7 +123,13 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .f1{background:linear-gradient(#4aa0ff,#0a6cff 35vmax,#0a4cc0)}
 .f2{background:linear-gradient(#4be07a,#27b358 35vmax,#12803a);opacity:0;transition:opacity .45s}
 #app.ok .f2{opacity:1}
-.fl{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,255,255,.95);box-shadow:0 0 18px rgba(255,255,255,.55)}
+.fl{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 14%,#fff 86%,rgba(255,255,255,.35));box-shadow:0 0 18px rgba(255,255,255,.55)}
+.f3{background:linear-gradient(#d9524b,#9a2227 35vmax,#5c1118);box-shadow:inset 0 16px 34px rgba(255,140,130,.28);clip-path:circle(0px at 50% 0)}
+#app[data-hold]{--bc:#ff6b61}
+#fs{touch-action:none}
+.fss{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.5em;font-size:.17em;font-weight:500;letter-spacing:0;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
+#app.ok .fsn{animation:bmp .6s var(--e)}
+@keyframes bmp{40%{scale:1.08}}
 .fsvg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 45%,rgba(0,0,0,.1))}
 .tk{position:absolute;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .k1,.k2{top:50%;width:7vmin;height:3px;margin-top:-1.5px}.k1{left:0}.k2{right:0}
@@ -163,8 +169,8 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <nav class="tabs glass"><i></i>
 <button class="on" data-t="0"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><circle cx="12" cy="12" r="1.6"/></svg>Niveau</button>
 <button data-t="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Boussole</button></nav>
-<div id="fs"><div class="fsr" id="fsr"><i class="f1"></i><i class="f2"></i><b class="fl"></b></div><div class="fsvg"></div><i class="tk k1"></i><i class="tk k2"></i><i class="tk k3"></i>
-<div class="fsn" id="fsn"><span id="fsv">0,0</span><sup>°</sup></div>
+<div id="fs"><div class="fsr" id="fsr"><i class="f1"></i><i class="f2"></i><i class="f3" id="f3"></i><b class="fl"></b></div><div class="fsvg"></div><i class="tk k1"></i><i class="tk k2"></i><i class="tk k3"></i>
+<div class="fsn" id="fsn"><span id="fsv">0,0</span><sup>°</sup><div class="fss" id="fss"></div></div>
 <div class="fbar glass"><button class="fb" id="fcal" aria-label="Calibrer"><svg class="fsu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button><button class="fb" id="ffz" aria-label="Figer"><svg class="fsu" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button><button class="fb" id="fx" aria-label="Fermer"><svg class="fsu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 </div>
 <div id="start"><div class="glass"><h1>Aplomb</h1><p id="sp">Niveau à bulle et boussole. Pose ton téléphone à plat, contre un mur ou tiens-le en l’air.</p><button class="btn" id="go">Démarrer</button></div></div>
@@ -177,7 +183,7 @@ u(v,dt){if(this.x===null)return this.x=v;const s=Math.abs(v-this.x)/dt,a=1/(1+1/
 const S={mode:"auto",tab:0,B:0,G:0,A:0,ih:null,abs:0,got:0,go:0,fz:0,snd:1,lite:0,off:{fx:0,fy:0,w:0},raw:{x:0,y:0,t:0}};
 try{Object.assign(S.off,JSON.parse(localStorage.getItem("aplomb")||"{}"));if(localStorage.getItem("aplomb-snd")==="0"){S.snd=0;$("#snd").classList.remove("on")}}catch(e){}
 const sv=()=>{try{localStorage.setItem("aplomb",JSON.stringify(S.off))}catch(e){}};
-const app=$("#app"),sc=$("#sc"),sp={bx:new Sp(120,13),by:new Sp(120,13),tx:new Sp(120,13),hr:new Sp(100,12),hp:new Sp(100,12),h:new Sp(60,13.5),fr:new Sp(120,13),rx:new Sp(55,13),ry:new Sp(55,13)};
+const app=$("#app"),sc=$("#sc"),sp={bx:new Sp(120,13),by:new Sp(120,13),tx:new Sp(120,13),hr:new Sp(100,12),hp:new Sp(100,12),h:new Sp(60,13.5),fr:new Sp(170,20),rx:new Sp(55,13),ry:new Sp(55,13)};
 const fl={x:new F(2.2,70),y:new F(2.2,70),z:new F(2.2,70),e:new F(1.6,70),n:new F(1.6,70)};
 // carte boussole
 (()=>{let s='<circle cx="200" cy="200" r="196" fill="var(--cf)"/>';
@@ -225,6 +231,21 @@ $("#rst").onclick=()=>{S.off={fx:0,fy:0,w:0};sv();FX.rst()};
 $("#fcal").onclick=()=>$("#cal").click();
 $("#ffz").onclick=()=>{$("#fz").click();$("#ffz").classList.toggle("on",!!S.fz)};
 $("#fx").onclick=()=>document.querySelector('#seg button[data-m="auto"]').click();
+// appui long sur la zone colorée : liquide rouge + mesure figée tant que le doigt reste
+let hA=null;
+function holdOn(e){if(S.mode!="full"||S.hold||e.target.closest(".fbar"))return;
+const w=innerWidth,h=innerHeight,dx=e.clientX-w/2,dy=e.clientY-h/2,t=(S.frv||0)*D;
+if(-dx*Math.sin(t)+dy*Math.cos(t)<=0)return;
+S.hold=1;app.setAttribute("data-hold","");
+const V=Math.max(w,h),lx=.8*V+dx*Math.cos(t)+dy*Math.sin(t),ly=-dx*Math.sin(t)+dy*Math.cos(t),R=1.6*V;
+if(hA)hA.cancel();
+hA=$("#f3").animate([{clipPath:`circle(0px at ${lx}px ${ly}px)`},{clipPath:`circle(${R}px at ${lx}px ${ly}px)`}],{duration:1000,easing:"cubic-bezier(.4,.1,.2,1)",fill:"forwards"});
+FX.fz()}
+function holdOff(){if(!S.hold)return;S.hold=0;app.removeAttribute("data-hold");
+if(hA){const a=hA;a.playbackRate=-1.6;a.play();a.onfinish=()=>{if(hA===a){a.cancel();hA=null}}}
+FX.tick()}
+$("#fs").addEventListener("pointerdown",holdOn);
+addEventListener("pointerup",holdOff);addEventListener("pointercancel",holdOff);
 $("#fz").onclick=()=>{S.fz=!S.fz;$("#fz").classList.toggle("on",S.fz);sw($("#fz"),S.fz?"Figé ✓":"Figer");FX.fz()};
 $("#snd").onclick=()=>{S.snd=S.snd?0:1;$("#snd").classList.toggle("on",!!S.snd);try{localStorage.setItem("aplomb-snd",S.snd)}catch(e){}if(S.snd)FX.tick()};
 // boucle
@@ -245,7 +266,7 @@ const bE=-(ca*sg+sa*sb*cg),bN=-(sa*sg-ca*sb*cg),w=Math.abs(U.z);return[tE*w+bE*(
 function frame(n){const dt=Math.min((n-last)/1e3,.05)||.016;last=n;
 if(!S.lite&&++fr>60){pf+=dt;if(fr==150){if(pf/90>.029){S.lite=1;document.documentElement.classList.add("lite")}pf=0;fr=61}}
 if(S.go&&S.got){
-if(!S.fz){const b=S.B*D,g=S.G*D;let x=-Math.sin(g)*Math.cos(b),y=Math.sin(b),z=Math.cos(g)*Math.cos(b);
+if(!S.fz&&!S.hold){const b=S.B*D,g=S.G*D;let x=-Math.sin(g)*Math.cos(b),y=Math.sin(b),z=Math.cos(g)*Math.cos(b);
 const a=ang();if(a==90)[x,y]=[-y,x];else if(a==180)[x,y]=[-x,-y];else if(a==270)[x,y]=[y,-x];
 U.x=fl.x.u(x,dt);U.y=fl.y.u(y,dt);U.z=fl.z.u(z,dt)}
 const ux=U.x,uy=U.y,uz=U.z;
@@ -260,10 +281,10 @@ else if(m=="mur"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);const X=
 tbS.transform=`translate3d(${X.toFixed(2)}%,0,0) scale(${(1+st).toFixed(3)},${(1-st*.45).toFixed(3)})`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else if(m=="full"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);S.fq=S.fq||0;S.pq=S.pq||0;S.uq=S.uq||0;
 if(Math.abs(((th-S.fq+540)%360)-180)>52){S.fq=Math.round(th/90)*90;S.uq+=((S.fq-S.pq+540)%360)-180;S.pq=S.fq;fsE.style.setProperty("--uq",S.uq+"deg")}
-fsrS.transform=`rotate(${sp.fr.u(th-o.w,dt,1).toFixed(2)}deg)`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
+const fa=sp.fr.u(th-o.w,dt,1);S.frv=fa;fsrS.transform=`rotate(${fa.toFixed(2)}deg)`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else{const el=Math.asin(clamp(-uz))/D;v=el;a=Math.abs(el);
 const hr=sp.hr.u(th,dt,1).toFixed(2);hzS.transform=`rotate(${hr}deg) translate3d(0,${sp.hp.u(el*.37,dt).toFixed(2)}%,0)`;rpS.transform=`rotate(${hr}deg)`;c1="Roulis "+f(th)+"°";c2="Pente "+f(Math.tan(el*D)*100)+" %"}
-if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w),m=="full"&&Math.abs(w)>=2?0:1);const vt=(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx;set("val",vt);if(m=="full")set("fsv",vt);set("c1",c1);set("c2",c2);
+if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w),m=="full"&&Math.abs(w)>=2?0:1);const vt=(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx;set("val",vt);if(m=="full"){set("fsv",vt);set("fss",c1)}set("c1",c1);set("c2",c2);
 const ok=was?a<.9:a<.5;if(ok!=was){was=ok;app.classList.toggle("ok",ok);if(ok)FX.ok()}
 }else{
 const[hE,hN]=headVec(),H=Math.atan2(fl.e.u(hE,dt),fl.n.u(hN,dt))/D;if(!S.hi){S.hi=1;sp.h.x=H}
