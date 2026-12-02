@@ -38,7 +38,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;opacity:0;visibility:hidden;transform:scale(.94) translate3d(0,16px,0);pointer-events:none;transition:opacity .3s,transform .7s var(--e),visibility 0s .7s}
 [data-tab="0"] .v0,[data-tab="1"] .v1{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s .05s,transform .7s var(--e),visibility 0s}
 .seg{position:relative;display:flex;border-radius:99px;padding:4px;width:min(88vw,360px)}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(25% - 2px);border-radius:99px;background:linear-gradient(var(--g1),var(--g2));border:1px solid var(--gb);box-shadow:0 4px 14px var(--sh);transition:transform .6s var(--e)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(20% - 1.6px);border-radius:99px;background:linear-gradient(var(--g1),var(--g2));border:1px solid var(--gb);box-shadow:0 4px 14px var(--sh);transition:transform .6s var(--e)}
 .seg button{position:relative;flex:1;padding:9px 0;font-size:14px;font-weight:600;color:var(--t2);transition:color .3s}
 .seg button.on{color:var(--t)}
 .sc{position:relative;width:min(78vw,33dvh,330px);aspect-ratio:1}
@@ -110,6 +110,28 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .btn:active{transform:scale(.93)}
 @media(orientation:landscape) and (max-height:520px){.view{flex-direction:row;gap:4vw}.sc{width:min(70dvh,34vw)}.cp{width:min(66dvh,36vw)}.tube{width:min(46vw,320px)}.seg{position:absolute;top:0;width:min(60vw,360px)}header{min-height:40px;padding-top:6px}.tabs{margin:4px auto 6px}.val{font-size:clamp(44px,12dvh,72px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+.view{contain:layout style}
+.seg button,.tabs button{transition:color .3s,transform .45s var(--e)}
+.seg button:active,.tabs button:active{transform:scale(.92)}
+#fs{position:fixed;inset:0;z-index:7;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2));visibility:hidden;clip-path:circle(0% at 50% 50%);transition:clip-path .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+#app[data-full] #fs{visibility:visible;clip-path:circle(80% at 50% 50%);transition:clip-path .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fsr{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;will-change:transform}
+.fsr i{position:absolute;left:0;right:0;top:50%;bottom:0}
+.f1{background:linear-gradient(#4aa0ff,#0a6cff 35vmax,#0a4cc0)}
+.f2{background:linear-gradient(#4be07a,#27b358 35vmax,#12803a);opacity:0;transition:opacity .45s}
+#app.ok .f2{opacity:1}
+.fl{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(255,255,255,.95);box-shadow:0 0 18px rgba(255,255,255,.55)}
+.fsvg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 45%,rgba(0,0,0,.1))}
+.tk{position:absolute;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.k1,.k2{top:50%;width:7vmin;height:3px;margin-top:-1.5px}.k1{left:0}.k2{right:0}
+.k3{left:50%;top:calc(18px + env(safe-area-inset-top,0px));width:3px;height:7vmin;margin-left:-1.5px}
+.fsn{position:absolute;left:50%;top:50%;font-size:clamp(56px,19vmin,128px);font-weight:200;letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--bc);transform:translate(-50%,-50%) rotate(var(--uq,0deg)) translateY(-24vmin);transition:transform .75s var(--e),color .3s}
+.fsn sup{position:absolute;left:100%;top:.06em;font-size:.4em;font-weight:300;color:var(--t2)}
+.fbar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:99px}
+.fb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--e),color .3s}
+.fb:active{transform:scale(.84)}.fb.on{color:var(--ac)}
+.fb svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fsu{transform:rotate(var(--uq,0deg));transition:transform .75s var(--e)}
 </style>
 </head>
 <body>
@@ -118,7 +140,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <header><b>Aplomb</b><button id="snd" class="glass on" aria-label="Sons et vibrations"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button></header>
 <main class="views" id="views">
 <section class="view v0">
-<nav class="seg glass" id="seg"><i></i><button data-m="auto" class="on">Auto</button><button data-m="plat">À plat</button><button data-m="mur">Mur</button><button data-m="vide">Vide</button></nav>
+<nav class="seg glass" id="seg"><i></i><button data-m="auto" class="on">Auto</button><button data-m="plat">À plat</button><button data-m="mur">Mur</button><button data-m="vide">Vide</button><button data-m="full">Plein</button></nav>
 <div class="sc" id="sc" data-m="plat">
 <div class="scene s-plat"><div class="lens glass"><div class="tg"></div><div class="bub" id="bub"></div></div></div>
 <div class="scene s-mur"><div class="tube glass"><div class="zone"></div><div class="tb" id="tb"></div></div></div>
@@ -138,6 +160,9 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <nav class="tabs glass"><i></i>
 <button class="on" data-t="0"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><circle cx="12" cy="12" r="1.6"/></svg>Niveau</button>
 <button data-t="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Boussole</button></nav>
+<div id="fs"><div class="fsr" id="fsr"><i class="f1"></i><i class="f2"></i><b class="fl"></b></div><div class="fsvg"></div><i class="tk k1"></i><i class="tk k2"></i><i class="tk k3"></i>
+<div class="fsn" id="fsn"><span id="fsv">0,0</span><sup>°</sup></div>
+<div class="fbar glass"><button class="fb" id="fcal" aria-label="Calibrer"><svg class="fsu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button><button class="fb" id="ffz" aria-label="Figer"><svg class="fsu" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button><button class="fb" id="fx" aria-label="Fermer"><svg class="fsu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 </div>
 <div id="start"><div class="glass"><h1>Aplomb</h1><p id="sp">Niveau à bulle et boussole. Pose ton téléphone à plat, contre un mur ou tiens-le en l’air.</p><button class="btn" id="go">Démarrer</button></div></div>
 <script>
@@ -149,7 +174,7 @@ u(v,dt){if(this.x===null)return this.x=v;const s=Math.abs(v-this.x)/dt,a=1/(1+1/
 const S={mode:"auto",tab:0,B:0,G:0,A:0,ih:null,abs:0,got:0,go:0,fz:0,snd:1,lite:0,off:{fx:0,fy:0,w:0},raw:{x:0,y:0,t:0}};
 try{Object.assign(S.off,JSON.parse(localStorage.getItem("aplomb")||"{}"));if(localStorage.getItem("aplomb-snd")==="0"){S.snd=0;$("#snd").classList.remove("on")}}catch(e){}
 const sv=()=>{try{localStorage.setItem("aplomb",JSON.stringify(S.off))}catch(e){}};
-const app=$("#app"),sc=$("#sc"),sp={bx:new Sp(120,13),by:new Sp(120,13),tx:new Sp(120,13),hr:new Sp(100,12),hp:new Sp(100,12),h:new Sp(60,13.5),rx:new Sp(55,13),ry:new Sp(55,13)};
+const app=$("#app"),sc=$("#sc"),sp={bx:new Sp(120,13),by:new Sp(120,13),tx:new Sp(120,13),hr:new Sp(100,12),hp:new Sp(100,12),h:new Sp(60,13.5),fr:new Sp(120,13),rx:new Sp(55,13),ry:new Sp(55,13)};
 const fl={x:new F(2.2,70),y:new F(2.2,70),z:new F(2.2,70),e:new F(1.6,70),n:new F(1.6,70)};
 // carte boussole
 (()=>{let s='<circle cx="200" cy="200" r="196" fill="var(--cf)"/>';
@@ -190,9 +215,12 @@ S.go=1;FX.tick();$("#start").classList.add("off");
 setTimeout(()=>{if(!S.got)fail("Aucun capteur détecté. Ouvre ce lien directement dans Chrome ou Safari sur ton téléphone.")},2200)};
 // interface
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(+b.dataset.t==S.tab)return;S.tab=+b.dataset.t;app.dataset.tab=S.tab;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));app.classList.remove("ok");was=0;north=0;FX.tick()});
-document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{S.mode=b.dataset.m;$("#seg i").style.transform=`translateX(${i*100}%)`;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));FX.tick()});
-$("#cal").onclick=()=>{if(cur=="plat"){S.off.fx=S.raw.x;S.off.fy=S.raw.y}else if(cur=="mur")S.off.w=S.raw.t;sv();FX.cal();const c=$("#cal");sw(c,"Calibré ✓");setTimeout(()=>sw(c,"Calibrer"),1300)};
+document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{S.mode=b.dataset.m;if(S.mode=="full"){try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}}else if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}$("#seg i").style.transform=`translateX(${i*100}%)`;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));FX.tick()});
+$("#cal").onclick=()=>{if(cur=="plat"){S.off.fx=S.raw.x;S.off.fy=S.raw.y}else if(cur=="mur"||cur=="full")S.off.w=S.raw.t;sv();FX.cal();const c=$("#cal");sw(c,"Calibré ✓");setTimeout(()=>sw(c,"Calibrer"),1300)};
 $("#rst").onclick=()=>{S.off={fx:0,fy:0,w:0};sv();FX.rst()};
+$("#fcal").onclick=()=>$("#cal").click();
+$("#ffz").onclick=()=>{$("#fz").click();$("#ffz").classList.toggle("on",!!S.fz)};
+$("#fx").onclick=()=>document.querySelector('#seg button[data-m="auto"]').click();
 $("#fz").onclick=()=>{S.fz=!S.fz;$("#fz").classList.toggle("on",S.fz);sw($("#fz"),S.fz?"Figé ✓":"Figer");FX.fz()};
 $("#snd").onclick=()=>{S.snd=S.snd?0:1;$("#snd").classList.toggle("on",!!S.snd);try{localStorage.setItem("aplomb-snd",S.snd)}catch(e){}if(S.snd)FX.tick()};
 // boucle
@@ -203,8 +231,8 @@ if(!el._i||!el.animate||S.lite){el.textContent=t;el._i=1;return}
 if(el._o)return;el._o=1;if(el._a)el._a.cancel();
 const a=el._a=el.animate(OUT,{duration:130,easing:"ease-in",fill:"forwards"});
 a.onfinish=()=>{el._o=0;a.cancel();el.textContent=el._t;el._a=el.animate(IN,{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)"})}}
-const E={},set=(id,v,an)=>{if(tv[id]!==v){tv[id]=v;const el=E[id]||(E[id]=document.getElementById(id));an?sw(el,v):el.textContent=v}},rpS=$("#rp").style,bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
-const LAB={plat:"À plat · inclinaison",mur:"Contre le mur · écart",vide:"Dans le vide · élévation"};
+const E={},set=(id,v,an)=>{if(tv[id]!==v){tv[id]=v;const el=E[id]||(E[id]=document.getElementById(id));an?sw(el,v):el.textContent=v}},fsE=$("#fs"),fsrS=$("#fsr").style,rpS=$("#rp").style,bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
+const LAB={full:"Plein écran · écart",plat:"À plat · inclinaison",mur:"Contre le mur · écart",vide:"Dans le vide · élévation"};
 function headVec(){const r=ang()*D;
 if(S.ih!=null){const h=S.ih*D+r;return[Math.sin(h),Math.cos(h)]}
 const a=S.A*D,b=S.B*D,g=S.G*D,sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b),sg=Math.sin(g),cg=Math.cos(g);
@@ -218,7 +246,7 @@ const a=ang();if(a==90)[x,y]=[-y,x];else if(a==180)[x,y]=[-x,-y];else if(a==270)
 U.x=fl.x.u(x,dt);U.y=fl.y.u(y,dt);U.z=fl.z.u(z,dt)}
 const ux=U.x,uy=U.y,uz=U.z;
 if(!S.tab){
-const m=S.mode=="auto"?(Math.abs(uz)>(cur=="plat"?.62:.78)?"plat":"mur"):S.mode;if(m!=cur){cur=m;sc.dataset.m=m;set("lab",LAB[m],1)}
+const m=S.mode=="auto"?(Math.abs(uz)>(cur=="plat"?.62:.78)?"plat":"mur"):S.mode;if(m!=cur){cur=m;sc.dataset.m=m;app.toggleAttribute("data-full",m=="full");set("lab",LAB[m],1)}
 const o=S.off,th=Math.hypot(ux,uy)>.15?(S.th=Math.atan2(ux,uy)/D):(S.th||0);S.raw={x:ux,y:uy,t:th};let v,a,c1,c2;
 if(m=="plat"){const x=ux-o.fx,y=uy-o.fy;v=Math.asin(Math.min(1,Math.hypot(x,y)))/D;let px=clamp(x*4),py=-clamp(y*4);const l=Math.hypot(px,py);if(l>1){px/=l;py/=l}
 const X=sp.bx.u(px*177,dt),Y=sp.by.u(py*177,dt),vx=sp.bx.v,vy=sp.by.v,s=Math.hypot(vx,vy),st=S.lite?0:Math.min(s/500,.4),an=Math.atan2(vy,vx)/D,bl=S.lite?0:Math.round(Math.min(s/1400,1.4)*4)/4;
@@ -226,9 +254,12 @@ const bs=bubS;bs.transform=`translate3d(${X.toFixed(2)}%,${Y.toFixed(2)}%,0) rot
 c1="X "+f(Math.asin(clamp(x))/D)+"°";c2="Y "+f(Math.asin(clamp(y))/D)+"°"}
 else if(m=="mur"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);const X=sp.tx.u(clamp(d/8)*228,dt),st=S.lite?0:Math.min(Math.abs(sp.tx.v)/500,.4);
 tbS.transform=`translate3d(${X.toFixed(2)}%,0,0) scale(${(1+st).toFixed(3)},${(1-st*.45).toFixed(3)})`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
+else if(m=="full"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);S.fq=S.fq||0;S.pq=S.pq||0;S.uq=S.uq||0;
+if(Math.abs(((th-S.fq+540)%360)-180)>52){S.fq=Math.round(th/90)*90;S.uq+=((S.fq-S.pq+540)%360)-180;S.pq=S.fq;fsE.style.setProperty("--uq",S.uq+"deg")}
+fsrS.transform=`rotate(${sp.fr.u(th-o.w,dt,1).toFixed(2)}deg)`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else{const el=Math.asin(clamp(-uz))/D;v=el;a=Math.abs(el);
 const hr=sp.hr.u(th,dt,1).toFixed(2);hzS.transform=`rotate(${hr}deg) translate3d(0,${sp.hp.u(el*.37,dt).toFixed(2)}%,0)`;rpS.transform=`rotate(${hr}deg)`;c1="Roulis "+f(th)+"°";c2="Pente "+f(Math.tan(el*D)*100)+" %"}
-if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w));set("val",(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx);set("c1",c1);set("c2",c2);
+if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w),m=="full"&&Math.abs(w)>=2?0:1);const vt=(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx;set("val",vt);if(m=="full")set("fsv",vt);set("c1",c1);set("c2",c2);
 const ok=was?a<.9:a<.5;if(ok!=was){was=ok;app.classList.toggle("ok",ok);if(ok)FX.ok()}
 }else{
 const[hE,hN]=headVec(),H=Math.atan2(fl.e.u(hE,dt),fl.n.u(hN,dt))/D;if(!S.hi){S.hi=1;sp.h.x=H}
@@ -248,4 +279,3 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
-  
