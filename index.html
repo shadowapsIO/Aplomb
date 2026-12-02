@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Aplomb – Niveau et boussole</title>
 <style>
 :root{--bg1:#e6ecfb;--bg2:#fbe9f4;--t:#0b1220;--t2:rgba(11,18,32,.55);--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.26);--gb:rgba(255,255,255,.8);--sh:rgba(40,60,120,.22);--ring:rgba(11,18,32,.14);--cf:rgba(255,255,255,.6);--f1:#f6f8ff;--f2:#c9d3ec;--ac:#0a84ff;--ok:#30d158;--red:#ff453a;--e:cubic-bezier(.34,1.56,.64,1)}
@@ -208,6 +211,7 @@ if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0)S.ih=e.webkitCompassH
 else if(e.alpha!=null){const a=e.type=="deviceorientationabsolute";if(a)S.abs=1;if(a||!S.abs)S.A=e.alpha}}
 function fail(m){$("#sp").textContent=m;$("#go").textContent="Réessayer";$("#start").classList.remove("off")}
 $("#go").onclick=async()=>{
+try{const el=document.documentElement,rf=el.requestFullscreen||el.webkitRequestFullscreen;if(rf&&!document.fullscreenElement){const r=rf.call(el,{navigationUI:"hide"});r&&r.catch&&r.catch(()=>{})}}catch(e){}
 try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();Hp.init()}ac.resume()}catch(e){}
 try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=="granted"){fail("Autorisation refusée. Active « Mouvement et orientation » dans Réglages › Safari, puis réessaie.");return}}catch(e){fail("Impossible d’activer les capteurs. Ouvre le lien directement dans Safari.");return}
 addEventListener("deviceorientationabsolute",onO,true);addEventListener("deviceorientation",onO,true);
@@ -215,7 +219,7 @@ S.go=1;FX.tick();$("#start").classList.add("off");
 setTimeout(()=>{if(!S.got)fail("Aucun capteur détecté. Ouvre ce lien directement dans Chrome ou Safari sur ton téléphone.")},2200)};
 // interface
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(+b.dataset.t==S.tab)return;S.tab=+b.dataset.t;app.dataset.tab=S.tab;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));app.classList.remove("ok");was=0;north=0;FX.tick()});
-document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{S.mode=b.dataset.m;if(S.mode=="full"){try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}}else if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}$("#seg i").style.transform=`translateX(${i*100}%)`;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));FX.tick()});
+document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{S.mode=b.dataset.m;$("#seg i").style.transform=`translateX(${i*100}%)`;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));FX.tick()});
 $("#cal").onclick=()=>{if(cur=="plat"){S.off.fx=S.raw.x;S.off.fy=S.raw.y}else if(cur=="mur"||cur=="full")S.off.w=S.raw.t;sv();FX.cal();const c=$("#cal");sw(c,"Calibré ✓");setTimeout(()=>sw(c,"Calibrer"),1300)};
 $("#rst").onclick=()=>{S.off={fx:0,fy:0,w:0};sv();FX.rst()};
 $("#fcal").onclick=()=>$("#cal").click();
