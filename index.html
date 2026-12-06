@@ -111,27 +111,22 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 #start p{margin:0 0 24px;color:var(--t2);line-height:1.45}
 .btn{width:100%;padding:16px;border-radius:99px;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#40a0ff,#0a6cff);box-shadow:0 10px 30px rgba(10,132,255,.5),inset 0 1.5px 0 rgba(255,255,255,.5);transition:transform .5s var(--e)}
 .btn:active{transform:scale(.93)}
+#fc{position:absolute;inset:0;width:100%;height:100%}
+#fs .fbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.1))}
+.full .bg i{animation-play-state:paused}
+.full header,.full .views,.full .tabs{display:none}
 @media(orientation:landscape) and (max-height:520px){.view{flex-direction:row;gap:4vw}.sc{width:min(70dvh,34vw)}.cp{width:min(66dvh,36vw)}.tube{width:min(46vw,320px)}.seg{position:absolute;top:0;width:min(60vw,360px)}header{min-height:40px;padding-top:6px}.tabs{margin:4px auto 6px}.val{font-size:clamp(44px,12dvh,72px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 .view{contain:layout style}
 .seg button,.tabs button{transition:color .3s,transform .45s var(--e)}
 .seg button:active,.tabs button:active{transform:scale(.92)}
-#fs{position:fixed;inset:0;z-index:7;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2));visibility:hidden;clip-path:circle(0% at 50% 50%);transition:clip-path .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
-#app[data-full] #fs{visibility:visible;clip-path:circle(80% at 50% 50%);transition:clip-path .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.fsr{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;will-change:transform}
-.fsr i{position:absolute;left:0;right:0;top:50%;bottom:0}
-.f1{background:linear-gradient(#4aa0ff,#0a6cff 35vmax,#0a4cc0)}
-.f2{background:linear-gradient(#4be07a,#27b358 35vmax,#12803a);opacity:0;transition:opacity .45s}
-#app.ok .f2{opacity:1}
-.fl{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 14%,#fff 86%,rgba(255,255,255,.35));box-shadow:0 0 18px rgba(255,255,255,.55)}
-#liqw{position:absolute;inset:0;display:none;pointer-events:none}
-#liqw i{position:absolute;inset:0;clip-path:polygon(0 0)}
-.lqa{background:linear-gradient(#ff9d93,#e5655e)}
-.lqb{background:linear-gradient(#d9524b,#9a2227 55%,#5c1118)}
-#app[data-hold]{--bc:#ff6b61}
+#fs{position:fixed;inset:0;z-index:7;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2));--bc:var(--ac);visibility:hidden;opacity:0;transform:scale(1.1);transition:opacity .3s,transform .6s cubic-bezier(.3,.9,.3,1),visibility 0s .6s}
+#app[data-full] #fs{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .85s var(--e),visibility 0s}
+#fs.ok{--bc:var(--ok)}
+#fs[data-hold]{--bc:#ff6b61}
 #fs{touch-action:none}
 .fss{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.5em;font-size:.17em;font-weight:500;letter-spacing:0;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
-#app.ok .fsn{animation:bmp .6s var(--e)}
+#fs.ok .fsn{animation:bmp .6s var(--e)}
 @keyframes bmp{40%{scale:1.08}}
 .fsvg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 45%,rgba(0,0,0,.1))}
 .tk{position:absolute;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
@@ -172,7 +167,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 <nav class="tabs glass"><i></i>
 <button class="on" data-t="0"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><circle cx="12" cy="12" r="1.6"/></svg>Niveau</button>
 <button data-t="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Boussole</button></nav>
-<div id="fs"><div class="fsr" id="fsr"><i class="f1"></i><i class="f2"></i><b class="fl"></b></div><div class="fsvg"></div><div id="liqw"><i class="lqa" id="lqa"></i><i class="lqb" id="lqb"></i></div><i class="tk k1"></i><i class="tk k2"></i><i class="tk k3"></i>
+<div id="fs"><canvas id="fc"></canvas><div class="fsvg"></div><i class="tk k1"></i><i class="tk k2"></i><i class="tk k3"></i>
 <div class="fsn" id="fsn"><span id="fsv">0,0</span><sup>°</sup><div class="fss" id="fss"></div></div>
 <div class="fbar glass"><button class="fb" id="fcal" aria-label="Calibrer"><svg class="fsu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button><button class="fb" id="ffz" aria-label="Figer"><svg class="fsu" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button><button class="fb" id="fx" aria-label="Fermer"><svg class="fsu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 </div>
@@ -234,34 +229,50 @@ $("#rst").onclick=()=>{S.off={fx:0,fy:0,w:0};sv();FX.rst()};
 $("#fcal").onclick=()=>$("#cal").click();
 $("#ffz").onclick=()=>{$("#fz").click();$("#ffz").classList.toggle("on",!!S.fz)};
 $("#fx").onclick=()=>document.querySelector('#seg button[data-m="auto"]').click();
-// liquide physique : ressorts (rayon + centre), modes d'ondulation du bord, étirement dans le sens du doigt, flou de mouvement
-const LQ={r:new Sp(95,10),x:new Sp(260,28),y:new Sp(260,28),a:[0,0,0,0,0],v:[0,0,0,0,0],ph:[.7,2.1,4,5.3,1.4],f:[20,-16,18,-14,12],on:0,tx:0,ty:0,R:1200,bq:0},lqW=$("#liqw"),lqA=$("#lqa"),lqB=$("#lqb");
+// plein écran : un seul canvas (léger) + liquide physique (ressorts, ondulations, étirement, traînées de flou)
+const fc=$("#fc"),g=fc.getContext("2d"),fsEl=$("#fs");
+let CW=0,CH=0,DP=1,GB,GG,GL,okm=0,hist=[],bh=[],FSD=1,lastTh=1e9,lastOk=-1;
+function sizeFC(){DP=Math.min(window.devicePixelRatio||1,S.lite?1.5:2);CW=innerWidth;CH=innerHeight;fc.width=Math.round(CW*DP);fc.height=Math.round(CH*DP);const L=Math.hypot(CW,CH)*.6;
+GB=g.createLinearGradient(0,0,0,L);GB.addColorStop(0,"#4aa0ff");GB.addColorStop(.45,"#0a6cff");GB.addColorStop(1,"#0a4cc0");
+GG=g.createLinearGradient(0,0,0,L);GG.addColorStop(0,"#4be07a");GG.addColorStop(.45,"#27b358");GG.addColorStop(1,"#12803a");GL=g.createLinearGradient(0,-16,0,16);GL.addColorStop(0,"rgba(255,255,255,0)");GL.addColorStop(.5,"rgba(255,255,255,.26)");GL.addColorStop(1,"rgba(255,255,255,0)");FSD=1}
+addEventListener("resize",sizeFC);sizeFC();
+const LQ={r:new Sp(95,10),x:new Sp(260,28),y:new Sp(260,28),a:[0,0,0,0,0],v:[0,0,0,0,0],ph:[.7,2.1,4,5.3,1.4],f:[20,-16,18,-14,12],on:0,tx:0,ty:0,R:1200};
 let lh=0;const hf=fn=>{const n=performance.now();if(n-lh>90){lh=n;fn()}};
-const poly=a=>{if(a.length<6)return"polygon(0px 0px)";let s="polygon(";for(let i=0;i<a.length;i+=2)s+=(i?",":"")+a[i].toFixed(1)+"px "+a[i+1].toFixed(1)+"px";return s+")"};
-function clipHP(P,nx,ny,c){const o=[];for(let i=0;i<P.length;i+=2){const j=(i+2)%P.length,ax=P[i],ay=P[i+1],bx=P[j],by=P[j+1],da=nx*ax+ny*ay-c,db=nx*bx+ny*by-c;if(da>=0)o.push(ax,ay);if((da>=0)!=(db>=0)){const t=da/(da-db);o.push(ax+(bx-ax)*t,ay+(by-ay)*t)}}return o}
-function liqReset(){S.hold=0;app.removeAttribute("data-hold");LQ.on=0;LQ.r.x=LQ.r.v=0;LQ.a.fill(0);LQ.v.fill(0);lqW.style.display="none";lqW.style.filter="none";LQ.bq=0}
-function liq(dt){if(!LQ.on)return;
-const w=innerWidth,h=innerHeight,t=(S.frv||0)*D,A=LQ.a,V=LQ.v;
-const cx=LQ.x.u(LQ.tx,dt),cy=LQ.y.u(LQ.ty,dt),r=Math.max(LQ.r.u(S.hold?LQ.R:0,dt),0);
+function liqReset(){S.hold=0;fsEl.removeAttribute("data-hold");LQ.on=0;LQ.r.x=LQ.r.v=0;LQ.a.fill(0);LQ.v.fill(0);bh=[];FSD=1}
+function liqStep(dt){const r=Math.max(LQ.r.u(S.hold?LQ.R:0,dt),0),cx=LQ.x.u(LQ.tx,dt),cy=LQ.y.u(LQ.ty,dt),A=LQ.a,V=LQ.v;
 const rv=LQ.r.v/LQ.R,sp=Math.hypot(LQ.x.v,LQ.y.v),st=Math.min(sp/(LQ.R*2.4),.2),an=Math.atan2(LQ.y.v,LQ.x.v);
 for(let s=0;s<2;s++)for(let i=0;i<5;i++){const w0=6.283*(3.2+(i+2)*.8);V[i]+=(LQ.f[i]*rv-w0*w0*A[i]-.44*w0*V[i])*dt/2;A[i]=clamp(A[i]+V[i]*dt/2,-.12,.12)}
-if(!S.hold&&r<.8&&Math.abs(LQ.r.v)<10){liqReset();return}
-const N=72,P=[],Q=[],rim=Math.min(9,r*.5);
-for(let i=0;i<N;i++){const f=i/N*6.2832;let k=1+st*Math.cos(2*(f-an));for(let j=0;j<5;j++)k+=A[j]*Math.cos((j+2)*f+LQ.ph[j]);const c=Math.cos(f),sn=Math.sin(f),rr=r*k;P.push(cx+rr*c,cy+rr*sn);Q.push(cx+(rr-rim)*c,cy+(rr-rim)*sn)}
-const nx=-Math.sin(t),ny=Math.cos(t),c0=nx*w/2+ny*h/2+1.5;
-lqA.style.clipPath=poly(clipHP(P,nx,ny,c0));lqB.style.clipPath=poly(clipHP(Q,nx,ny,c0));
-const bl=S.lite?0:Math.round(Math.min(Math.abs(rv)*2.2+sp/LQ.R*8,5)*2)/2;if(bl!==LQ.bq){LQ.bq=bl;lqW.style.filter=bl?`blur(${bl}px)`:"none"}}
+if(!S.hold&&r<.8&&Math.abs(LQ.r.v)<10){liqReset();return null}
+return{cx,cy,r,A:A.slice(),st,an,rim:Math.min(9,r*.5),m:Math.min(Math.abs(rv)*1.6+sp/LQ.R*8,.35)}}
+function blobPath(B,ins){const N=48,P=[];for(let i=0;i<N;i++){const f=i/N*6.2832;let k=1+B.st*Math.cos(2*(f-B.an));for(let j=0;j<5;j++)k+=B.A[j]*Math.cos((j+2)*f+LQ.ph[j]);const rr=Math.max(B.r*k-ins,0);P.push(B.cx+rr*Math.cos(f),B.cy+rr*Math.sin(f))}
+g.beginPath();g.moveTo((P[0]+P[2*N-2])/2,(P[1]+P[2*N-1])/2);for(let i=0;i<N;i++){const j=(i+1)%N;g.quadraticCurveTo(P[2*i],P[2*i+1],(P[2*i]+P[2*j])/2,(P[2*i+1]+P[2*j+1])/2)}g.closePath()}
+function fillHalf(t,al,mx,my,Dd){g.save();g.translate(mx,my);g.rotate(t*D);g.globalAlpha=al;g.fillStyle=GB;g.fillRect(-Dd,0,2*Dd,Dd);
+if(okm>0){g.globalAlpha=al*okm;g.fillStyle=GG;g.fillRect(-Dd,0,2*Dd,Dd)}
+g.globalAlpha=al;g.fillStyle=GL;g.fillRect(-Dd,-16,2*Dd,32);g.fillStyle="#fff";g.fillRect(-Dd,-1.5,2*Dd,3);g.restore()}
+function drawBlob(B,al,t,mx,my,Dd){g.save();g.translate(mx,my);g.rotate(t*D);g.beginPath();g.rect(-Dd,1.5,2*Dd,Dd);g.clip();g.rotate(-t*D);g.translate(-mx,-my);g.globalAlpha=al;
+blobPath(B,0);g.fillStyle="#ff8e85";g.fill();blobPath(B,B.rim);
+const R=Math.max(B.r,1),rg=g.createRadialGradient(B.cx,B.cy,0,B.cx,B.cy,R);rg.addColorStop(0,"#8b1b20");rg.addColorStop(.7,"#a3262a");rg.addColorStop(1,"#cc4743");g.fillStyle=rg;g.fill();
+const hx=B.cx-R*.28,hy=B.cy-R*.34,hg=g.createRadialGradient(hx,hy,0,hx,hy,Math.max(R*.55,1));hg.addColorStop(0,"rgba(255,255,255,.2)");hg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=hg;g.fill();g.restore()}
+function drawFS(dt){const th=S.frv||0,tg=was?1:0;okm+=(tg-okm)*(1-Math.exp(-dt*9));if(Math.abs(tg-okm)<.003)okm=tg;
+const B=LQ.on?liqStep(dt):null;
+if(!B&&!FSD&&Math.abs(th-lastTh)<.004&&okm===lastOk){hist.length=0;return}
+FSD=0;lastTh=th;lastOk=okm;
+const w=CW,h=CH,mx=w/2,my=h/2,Dd=Math.hypot(w,h),pv=hist.length?Math.abs(th-hist[hist.length-1]):0,gh=S.lite?0:clamp(pv*.4,0,.32);
+g.setTransform(DP,0,0,DP,0,0);g.clearRect(0,0,w,h);
+if(gh>.02)for(let i=0;i<hist.length;i++)fillHalf(hist[i],gh*(i+1)/(hist.length+1),mx,my,Dd);
+fillHalf(th,1,mx,my,Dd);hist.push(th);if(hist.length>3)hist.shift();
+if(B){if(!S.lite)for(let i=0;i<bh.length;i++)drawBlob(bh[i],B.m*(i+1)/(bh.length+2),th,mx,my,Dd);drawBlob(B,1,th,mx,my,Dd);bh.push(B);if(bh.length>3)bh.shift()}}
 function holdOn(e){if(S.mode!="full"||S.hold||e.target.closest(".fbar"))return;
 const w=innerWidth,h=innerHeight,dx=e.clientX-w/2,dy=e.clientY-h/2,t=(S.frv||0)*D;
 if(-dx*Math.sin(t)+dy*Math.cos(t)<=0)return;
-S.hold=1;S.hid=e.pointerId;app.setAttribute("data-hold","");
+S.hold=1;S.hid=e.pointerId;fsEl.setAttribute("data-hold","");
 LQ.tx=e.clientX;LQ.ty=e.clientY;LQ.R=1.7*Math.max(w,h);
-if(!LQ.on){LQ.on=1;LQ.x.x=LQ.tx;LQ.y.x=LQ.ty;LQ.x.v=LQ.y.v=0;lqW.style.display="block"}
+if(!LQ.on){LQ.on=1;LQ.x.x=LQ.tx;LQ.y.x=LQ.ty;LQ.x.v=LQ.y.v=0}
 LQ.r.k=95;LQ.r.c=10;LQ.r.v+=LQ.R*1.1;for(let i=0;i<5;i++)LQ.v[i]+=(Math.random()-.5)*4;
 hf(FX.fz)}
-function holdOff(e){if(!S.hold||(e&&e.pointerId!==S.hid))return;S.hold=0;app.removeAttribute("data-hold");
+function holdOff(e){if(!S.hold||(e&&e.pointerId!==S.hid))return;S.hold=0;fsEl.removeAttribute("data-hold");
 LQ.r.k=150;LQ.r.c=24;for(let i=0;i<5;i++)LQ.v[i]+=(Math.random()-.5)*3;hf(FX.tick)}
-$("#fs").addEventListener("pointerdown",holdOn);
+fsEl.addEventListener("pointerdown",holdOn);
 addEventListener("pointermove",e=>{if(S.hold&&e.pointerId===S.hid){LQ.tx=e.clientX;LQ.ty=e.clientY}});
 addEventListener("pointerup",holdOff);addEventListener("pointercancel",holdOff);
 addEventListener("blur",()=>holdOff());document.addEventListener("visibilitychange",()=>{if(document.hidden)holdOff()});
@@ -275,7 +286,7 @@ if(!el._i||!el.animate||S.lite){el.textContent=t;el._i=1;return}
 if(el._o)return;el._o=1;if(el._a)el._a.cancel();
 const a=el._a=el.animate(OUT,{duration:130,easing:"ease-in",fill:"forwards"});
 a.onfinish=()=>{el._o=0;a.cancel();el.textContent=el._t;el._a=el.animate(IN,{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)"})}}
-const E={},set=(id,v,an)=>{if(tv[id]!==v){tv[id]=v;const el=E[id]||(E[id]=document.getElementById(id));an?sw(el,v):el.textContent=v}},fsE=$("#fs"),fsrS=$("#fsr").style,rpS=$("#rp").style,bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
+const E={},set=(id,v,an)=>{if(tv[id]!==v){tv[id]=v;const el=E[id]||(E[id]=document.getElementById(id));an?sw(el,v):el.textContent=v}},fsE=$("#fs"),rpS=$("#rp").style,bubS=$("#bub").style,tbS=$("#tb").style,hzS=$("#hz").style,rotEl=$("#rot"),tiltS=$("#tilt").style,glossS=$("#gloss").style;
 const LAB={full:"Plein écran · écart",plat:"À plat · inclinaison",mur:"Contre le mur · écart",vide:"Dans le vide · élévation"};
 function headVec(){const r=ang()*D;
 if(S.ih!=null){const h=S.ih*D+r;return[Math.sin(h),Math.cos(h)]}
@@ -290,7 +301,7 @@ const a=ang();if(a==90)[x,y]=[-y,x];else if(a==180)[x,y]=[-x,-y];else if(a==270)
 U.x=fl.x.u(x,dt);U.y=fl.y.u(y,dt);U.z=fl.z.u(z,dt)}
 const ux=U.x,uy=U.y,uz=U.z;
 if(!S.tab){
-const m=S.mode=="auto"?(Math.abs(uz)>(cur=="plat"?.62:.78)?"plat":"mur"):S.mode;if(m!=cur){if(cur=="full")liqReset();cur=m;sc.dataset.m=m;app.toggleAttribute("data-full",m=="full");set("lab",LAB[m],1)}
+const m=S.mode=="auto"?(Math.abs(uz)>(cur=="plat"?.62:.78)?"plat":"mur"):S.mode;if(m!=cur){if(cur=="full")liqReset();app.classList.remove("ok");fsE.classList.remove("ok");was=0;FSD=1;document.documentElement.classList.toggle("full",m=="full");cur=m;sc.dataset.m=m;app.toggleAttribute("data-full",m=="full");set("lab",LAB[m],1)}
 const o=S.off,th=Math.hypot(ux,uy)>.15?(S.th=Math.atan2(ux,uy)/D):(S.th||0);S.raw={x:ux,y:uy,t:th};let v,a,c1,c2;
 if(m=="plat"){const x=ux-o.fx,y=uy-o.fy;v=Math.asin(Math.min(1,Math.hypot(x,y)))/D;let px=clamp(x*4),py=-clamp(y*4);const l=Math.hypot(px,py);if(l>1){px/=l;py/=l}
 const X=sp.bx.u(px*177,dt),Y=sp.by.u(py*177,dt),vx=sp.bx.v,vy=sp.by.v,s=Math.hypot(vx,vy),st=S.lite?0:Math.min(s/500,.4),an=Math.atan2(vy,vx)/D,bl=S.lite?0:Math.round(Math.min(s/1400,1.4)*4)/4;
@@ -300,11 +311,11 @@ else if(m=="mur"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);const X=
 tbS.transform=`translate3d(${X.toFixed(2)}%,0,0) scale(${(1+st).toFixed(3)},${(1-st*.45).toFixed(3)})`;c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else if(m=="full"){const d=(((th-o.w+45)%90)+90)%90-45;v=d;a=Math.abs(d);S.fq=S.fq||0;S.pq=S.pq||0;S.uq=S.uq||0;
 if(Math.abs(((th-S.fq+540)%360)-180)>52){S.fq=Math.round(th/90)*90;S.uq+=((S.fq-S.pq+540)%360)-180;S.pq=S.fq;fsE.style.setProperty("--uq",S.uq+"deg")}
-const fa=sp.fr.u(th-o.w,dt,1);S.frv=fa;fsrS.transform=`rotate(${fa.toFixed(2)}deg)`;liq(dt);c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
+const fa=sp.fr.u(th-o.w,dt,1);S.frv=fa;drawFS(dt);c1="Pente "+f(Math.tan(d*D)*100)+" %";c2="Angle "+f(th,0)+"°"}
 else{const el=Math.asin(clamp(-uz))/D;v=el;a=Math.abs(el);
 const hr=sp.hr.u(th,dt,1).toFixed(2);hzS.transform=`rotate(${hr}deg) translate3d(0,${sp.hp.u(el*.37,dt).toFixed(2)}%,0)`;rpS.transform=`rotate(${hr}deg)`;c1="Roulis "+f(th)+"°";c2="Pente "+f(Math.tan(el*D)*100)+" %"}
 if(S.dv==null||m!=S.dm||Math.abs(v-S.dv)>=.07){S.dv=v;S.dm=m}const w=S.dv,tx=f(Math.abs(w),m=="full"&&Math.abs(w)>=2?0:1);const vt=(m=="plat"||tx=="0,0"?"":w<0?"−":m=="vide"?"+":"")+tx;set("val",vt);if(m=="full"){set("fsv",vt);set("fss",c1)}set("c1",c1);set("c2",c2);
-const ok=was?a<.9:a<.5;if(ok!=was){was=ok;app.classList.toggle("ok",ok);if(ok)FX.ok()}
+const ok=was?a<.9:a<.5;if(ok!=was){was=ok;(m=="full"?fsE:app).classList.toggle("ok",ok);if(ok)FX.ok()}
 }else{
 const[hE,hN]=headVec(),H=Math.atan2(fl.e.u(hE,dt),fl.n.u(hN,dt))/D;if(!S.hi){S.hi=1;sp.h.x=H}
 const h=sp.h.u(H,dt,1),hh=((h%360)+360)%360;
